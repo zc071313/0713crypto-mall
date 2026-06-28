@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  background: #0a0a0f;
+  color: #F9FAFB;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: rgba(108,58,237,0.4); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(108,58,237,0.7); }
+
+/* Selection */
+::selection { background: rgba(108,58,237,0.3); color: #fff; }
+
+/* Focus */
+:focus-visible { outline: 2px solid #6C3AED; outline-offset: 2px; }
+
+/* Mobile container */
+.mobile-container {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 16px;
+}
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #6C3AED, #06D6A0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Input */
+input, textarea, select {
+  font-family: inherit;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+/* Button */
+.btn-primary {
+  @apply bg-primary text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200;
+  @apply hover:bg-primary-dark active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  box-shadow: 0 4px 16px rgba(108,58,237,0.3);
+}
+.btn-primary:hover { box-shadow: 0 6px 24px rgba(108,58,237,0.5); }
+
+.btn-crypto {
+  @apply bg-crypto text-dark-900 font-semibold py-3 px-6 rounded-xl transition-all duration-200;
+  @apply hover:brightness-110 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  box-shadow: 0 4px 16px rgba(6,214,160,0.3);
+}
+
+.btn-outline {
+  @apply border border-primary text-primary font-semibold py-3 px-6 rounded-xl transition-all duration-200;
+  @apply hover:bg-primary hover:text-white active:scale-95;
+}
+
+.btn-danger {
+  @apply bg-danger text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200;
+  @apply hover:brightness-110 active:scale-95;
+}
+
+/* Badge */
+.badge {
+  @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+}
+.badge-primary { @apply bg-primary/20 text-primary-light; }
+.badge-crypto { @apply bg-crypto/20 text-crypto; }
+.badge-amber { @apply bg-amber/20 text-amber; }
+.badge-danger { @apply bg-danger/20 text-danger; }
+
+/* Page transitions */
+.page-enter { animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Grid */
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* Price gradient */
+.price-gradient {
+  background: linear-gradient(135deg, #06D6A0, #6C3AED);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Tab indicator */
+.tab-indicator {
+  @apply relative;
+}
+.tab-indicator::after {
+  content: '';
+  @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-primary rounded-full;
+}
+
+/* Shimmer loading */
+.shimmer {
+  background: linear-gradient(90deg, #1F2937 25%, #374151 50%, #1F2937 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Status dot */
+.status-dot {
+  @apply w-2 h-2 rounded-full inline-block;
+}
+.status-dot.online { @apply bg-crypto; box-shadow: 0 0 6px rgba(6,214,160,0.6); }
+.status-dot.offline { @apply bg-gray-500; }
