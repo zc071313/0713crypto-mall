@@ -1,0 +1,21 @@
+# Render 部署配置
+# 使用方法：在 Render Dashboard 选择 "New Web Service" 后，
+# 连接 GitHub 仓库，Render 会自动读取这个文件
+
+services:
+  - type: web
+    name: cryptomall-api
+    env: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node src/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://your-vercel-app.vercel.app
